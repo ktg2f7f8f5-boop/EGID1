@@ -2560,7 +2560,7 @@ ${msg}`);
     }
   
     /* ===== EGID backend integration (Supabase) ===== */
-    const SB_URL='https://lhyelnfquhfzfmbnkbia.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxoeWVsbmZxdWhmemZtYm5rYmlhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MzY4MzQsImV4cCI6MjExMTExMjgzNH0.KHHH3LZ6IwF-GVoi6O7B0bB4X0zmerNyNID9qWr9Lcc';
+    const SB_URL='https://xebwpfchmobkkhokuslr.supabase.co',SB_KEY='sb_publishable_2rMyYyceC-zJQXyvUVBwgg_P_B9NSMV';
     let SB,U=null,IS_ADMIN=false,S={},blocks=[],allBlocks=[],inquiries=[],allExperts=[],allCats=[],takenCache=[],authMode='login',afterAuth=null,ORIG=null,_cn=null;
     const $=id=>document.getElementById(id);
     const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2921,7 +2921,7 @@ ${msg}`);
   };
 
   function syncModeToggleButton() {
-    const nb = document.getElementById('nb');
+    const nb = document.getElementById('nb') || document.getElementById('langToggle')?.parentElement;
     if (!nb) return;
     const isDark = (document.documentElement.getAttribute('data-theme') || getPreferredMode()) === 'dark';
     let btn = nb.querySelector('.egid-art-mode-btn');
