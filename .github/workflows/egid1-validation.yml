@@ -1,0 +1,19 @@
+name: EGID1 validation
+on:
+  push:
+    branches: [egid1-supabase-ready]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate HTML, JavaScript and Supabase contract
+        run: node tests/smoke.mjs
